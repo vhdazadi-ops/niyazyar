@@ -28,13 +28,14 @@ a{color:inherit;text-decoration:none}
 .navlinks{display:flex;align-items:center;gap:8px}
 .navlinks button{border:0;background:transparent;padding:11px 15px;border-radius:13px;color:#344054;font-weight:700}
 .navlinks button:hover{background:#eff5ff;color:var(--blue)}
-.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:800;transition:.2s}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:800;transition:.2s;display:inline-block;text-align:center}
 .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px #2563eb25}
 .btn-primary:hover{background:var(--blue2);transform:translateY(-1px)}
 .btn-green{background:var(--green);color:#fff}
 .btn-light{background:#fff;border:1px solid var(--line);color:#344054}
 .btn-danger{background:#fff1f2;color:#be123c}
-.icon-btn{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:13px}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:10px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:13px;display:flex;align-items:center;justify-content:center}
 .hero{background:linear-gradient(125deg,#2865e8 0%,#1d45b4 100%);color:#fff;padding:42px 0 48px;border-radius:0 0 34px 34px;overflow:hidden;position:relative}
 .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
 .hero:before{width:380px;height:380px;left:-100px;top:-210px}
@@ -45,10 +46,13 @@ a{color:inherit;text-decoration:none}
 .searchbox{display:flex;gap:10px;padding:9px;background:#fff;border-radius:22px;box-shadow:0 18px 38px #102e7b35;max-width:850px}
 .searchbox input{flex:1;min-width:0;border:0;outline:0;padding:10px 14px;color:var(--ink);background:#f7f8fb;border-radius:15px}
 .searchbox button{min-width:112px}
-.quick-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
-.quick-chip{border:1px solid #ffffff45;background:#ffffff18;color:#fff;border-radius:999px;padding:7px 13px;font-size:13px}
+.quick-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:20px}
+.quick-chip{min-height:58px;border:1px solid #ffffff45;background:#ffffff18;color:#fff;border-radius:15px;padding:9px 8px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.5;transition:.18s}
+.quick-chip:hover{background:#ffffff30;border-color:#fff;transform:translateY(-2px)}
+.quick-chip .quick-icon{font-size:19px;flex:0 0 auto}
+@media(max-width:760px){.quick-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quick-chip{min-height:55px;font-size:12px;padding:7px 5px}}
 .section{padding:34px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px;flex-wrap:wrap}
 .section-head h2{margin:0;font-size:25px;font-weight:950}
 .section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
 .category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
@@ -67,11 +71,13 @@ a{color:inherit;text-decoration:none}
 .empty-box .empty-symbol{font-size:38px;margin-bottom:8px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:18px}
 .toolbar input,.toolbar select{border:1px solid var(--line);background:#f9fafc;border-radius:12px;padding:10px 12px;min-width:140px;outline:0}
+.browse-filterbar{margin-top:18px}.browse-filterbar input{flex:1;min-width:190px}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .product-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s;cursor:pointer}
 .product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.product-image{height:165px;background:linear-gradient(135deg,#edf3ff,#f8fafc);display:grid;place-items:center;color:#8aa6d8;font-size:42px;overflow:hidden}
-.product-image img{width:100%;height:100%;object-fit:cover}
+/* ✅ رفع برش عکس: contain به جای cover */
+.product-image{height:180px;background:linear-gradient(135deg,#edf3ff,#f8fafc);display:grid;place-items:center;color:#8aa6d8;font-size:42px;overflow:hidden;padding:8px}
+.product-image img{width:100%;height:100%;object-fit:contain;display:block}
 .product-body{padding:14px}
 .product-body h3{font-size:15px;margin:0 0 7px;line-height:1.7}
 .product-meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
@@ -88,8 +94,9 @@ a{color:inherit;text-decoration:none}
 .detail-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 5px 20px #1d355908}
 .panel h2,.panel h3{margin-top:0}
-.detail-photo{height:290px;background:#edf3ff;border-radius:18px;display:grid;place-items:center;overflow:hidden;font-size:55px;color:#9bb1d8}
-.detail-photo img{width:100%;height:100%;object-fit:cover}
+/* ✅ رفع برش عکس در جزئیات */
+.detail-photo{height:320px;background:#edf3ff;border-radius:18px;display:grid;place-items:center;overflow:hidden;font-size:55px;color:#9bb1d8;position:relative;padding:8px}
+.detail-photo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:14px}
 .detail-title{font-size:25px;font-weight:950;margin:16px 0 8px}
 .detail-description{color:#596579;line-height:2}
 .field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
@@ -115,8 +122,10 @@ a{color:inherit;text-decoration:none}
 .stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px}
 .stat b{font-size:25px;color:var(--blue);display:block}
 .stat span{font-size:12px;color:var(--muted)}
-.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #eef1f5}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #eef1f5;flex-wrap:wrap}
 .list-row:last-child{border:0}
+.list-info{flex:1;min-width:180px}
+.list-actions{display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap}
 .toast-wrap{position:fixed;left:16px;bottom:18px;z-index:100;display:flex;flex-direction:column;gap:8px}
 .toast{background:#14213d;color:#fff;border-radius:13px;padding:12px 16px;box-shadow:0 12px 30px #0002;max-width:min(390px,calc(100vw - 32px));font-size:13px}
 .toast.error{background:#991b1b}.toast.success{background:#086344}
@@ -124,11 +133,28 @@ a{color:inherit;text-decoration:none}
 .spinner{display:inline-block;width:20px;height:20px;border:3px solid #dbe7ff;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-left:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hidden{display:none!important}
+/* ✅ استایل مدیریت تصاویر در مودال‌های ویرایش */
+.media-manager{display:flex;flex-direction:column;gap:14px}
+.media-section{border:1px solid var(--line);border-radius:14px;padding:12px}
+.media-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.media-head h4{margin:0;font-size:14px;color:var(--ink)}
+.media-upload-btn{cursor:pointer;padding:7px 12px;font-size:12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--blue);display:inline-block}
+.media-upload-btn:hover{background:#eff5ff}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.media-tile{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f8fafc;aspect-ratio:1;display:grid;place-items:center}
+.media-tile img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.media-tile .media-actions{position:absolute;inset:auto 0 0 0;display:flex;gap:4px;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.media-tile .media-actions button{flex:1;border:0;border-radius:6px;padding:4px 2px;font-size:10px;font-weight:800;cursor:pointer;min-width:0}
+.media-tile .media-actions .btn-del{background:#fee2e2;color:#b91c1c}
+.media-tile .media-actions .btn-prim{background:#dbeafe;color:#1d4ed8}
+.media-tile .media-actions .badge{flex:1;text-align:center;margin:0;padding:4px 2px;border-radius:6px;background:#d1fae5;color:#065f46;font-size:10px}
+.media-empty{padding:14px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #cbd5e1;border-radius:10px;grid-column:1/-1}
 .mobile-menu{display:none}
 @media(max-width:980px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
  .container{width:calc(100% - 28px)}.nav{height:66px}.brand{font-size:22px}.brand-mark{width:37px;height:37px}
- .navlinks button:not(.login-nav){display:none}.navlinks .btn{padding:10px 13px;font-size:13px}
+ .navlinks button:not(.login-nav):not(#dashNav){display:none}
+ .navlinks .btn{padding:10px 13px;font-size:13px}
  .hero{padding:30px 0 34px;border-radius:0 0 26px 26px}.hero h1{font-size:23px}.hero p{font-size:13px}
  .searchbox{padding:7px;border-radius:18px;gap:7px}.searchbox input{font-size:13px;padding:9px}.searchbox button{min-width:72px;padding:10px;font-size:13px}
  .section{padding:27px 0}.section-head h2{font-size:21px}
@@ -138,9 +164,9 @@ a{color:inherit;text-decoration:none}
  .category-card strong{font-size:12px}
  .sub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sub-card{padding:12px 9px;font-size:13px}
  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .product-image{height:125px}.product-body{padding:11px}.product-body h3{font-size:13px}
+ .product-image{height:135px}.product-body{padding:11px}.product-body h3{font-size:13px}
  .product-meta{font-size:10px}.price{font-size:13px}
- .detail-layout{grid-template-columns:1fr}.detail-photo{height:220px}
+ .detail-layout{grid-template-columns:1fr}.detail-photo{height:240px}
  .form-grid{grid-template-columns:1fr}
  .dashboard-grid{grid-template-columns:1fr}.side-menu{display:flex;overflow:auto;gap:4px}.side-menu button{white-space:nowrap;width:auto;flex:none;padding:10px}
  .stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:12px 9px}.stat b{font-size:20px}.stat span{font-size:10px}
@@ -172,22 +198,11 @@ a{color:inherit;text-decoration:none}
         <input id="heroQuery" type="search" placeholder="مثلاً: آرایشگاه، تعمیر خودرو، کافه..." aria-label="عبارت جست‌وجو">
         <button class="btn btn-green" type="submit">⌕ جست‌وجو</button>
       </form>
-      <div class="quick-row">
-        <button class="quick-chip" onclick="quickSearch('رستوران')">🍽 رستوران</button>
-        <button class="quick-chip" onclick="quickSearch('پزشک')">✚ پزشک</button>
-        <button class="quick-chip" onclick="quickSearch('تعمیرات')">🔧 خدمات فنی</button>
-        <button class="quick-chip" onclick="quickSearch('فروشگاه')">🛍 فروشگاه</button>
+      <div class="quick-row" id="quickCategories" aria-label="دسته‌بندی‌های اصلی">
+        <div class="quick-chip" style="grid-column:1/-1">در حال دریافت دسته‌بندی‌ها...</div>
       </div>
     </div>
   </div>
-
-  <section class="section container" id="categorySection">
-    <div class="section-head">
-      <div><h2>دسته‌بندی‌ها</h2><p>برای مشاهده زیر‌دسته‌ها، یک دسته را انتخاب کن.</p></div>
-      <button class="btn btn-light" onclick="loadCategories(true)">↻ تازه‌سازی</button>
-    </div>
-    <div id="categoryArea"><div class="loading"><span class="spinner"></span> در حال دریافت دسته‌بندی‌ها...</div></div>
-  </section>
 
   <section class="section container" id="latestSection">
     <div class="section-head">
@@ -206,6 +221,17 @@ a{color:inherit;text-decoration:none}
       <button class="btn btn-light" onclick="goHome()">بازگشت به خانه</button>
     </div>
     <div id="browseArea"></div>
+    <div class="section-head" style="margin-top:28px">
+      <div><h2 id="browseAdsTitle">آگهی‌های مرتبط</h2><p>آگهی‌ها و خدمات ثبت‌شده در همین دسته‌بندی</p></div>
+    </div>
+    <div class="toolbar browse-filterbar">
+      <input id="browseQuery" type="search" placeholder="جست‌وجو در آگهی‌های این دسته">
+      <select id="browseProvince" onchange="fillCities('browse')"><option value="">همه استان‌ها</option></select>
+      <select id="browseCity"><option value="">همه شهرها</option></select>
+      <select id="browseSort"><option value="newest">جدیدترین</option><option value="price_asc">ارزان‌ترین</option><option value="price_desc">گران‌ترین</option></select>
+      <button class="btn btn-primary" onclick="applyBrowseFilters()">اعمال فیلتر</button>
+    </div>
+    <div id="browseAdsArea"><div class="loading">در حال دریافت آگهی‌های مرتبط...</div></div>
   </div>
 </section>
 
@@ -214,7 +240,7 @@ a{color:inherit;text-decoration:none}
     <div class="section-head"><div><h2>نتایج جست‌وجو</h2><p id="searchSummary">نتایج مطابق انتخاب شما</p></div><button class="btn btn-light" onclick="goHome()">خانه</button></div>
     <div class="toolbar">
       <input id="filterQuery" placeholder="جست‌وجو در نتایج">
-      <select id="filterProvince" onchange="onProvinceFilter()"><option value="">همه استان‌ها</option></select>
+      <select id="filterProvince" onchange="fillCities('filter')"><option value="">همه استان‌ها</option></select>
       <select id="filterCity"><option value="">همه شهرها</option></select>
       <select id="filterSort"><option value="newest">جدیدترین</option><option value="price_asc">ارزان‌ترین</option><option value="price_desc">گران‌ترین</option></select>
       <button class="btn btn-primary" onclick="applyFilters()">اعمال فیلتر</button>
@@ -238,7 +264,7 @@ a{color:inherit;text-decoration:none}
       <aside class="side-menu">
         <button class="active" data-tab="overview" onclick="dashTab('overview',this)">▦ نمای کلی</button>
         <button data-tab="businesses" onclick="dashTab('businesses',this)">⌂ کسب‌وکارهای من</button>
-        <button data-tab="services" onclick="dashTab('services',this)">▤ محصولات و خدمات</button>
+        <button data-tab="services" onclick="dashTab('services',this)">▤ آگهی‌های من</button>
         <button data-tab="messages" onclick="dashTab('messages',this)">✉ پیام‌های دریافتی</button>
         <button onclick="logout()">↪ خروج از حساب</button>
       </aside>
@@ -251,10 +277,11 @@ a{color:inherit;text-decoration:none}
 <footer class="footer">
   <div class="container footer-inner">
     <div><strong>نیازیار</strong><p>دایرکتوری هوشمند کسب‌وکارها و خدمات؛ راهی ساده برای پیدا کردن خدمات و معرفی حرفه‌ای کسب‌وکارها.</p></div>
-    <div><p>© نیازیار — تمامی حقوق محفوظ است.</p><p>نسخه رابط کاربری هماهنگ با API v20.2.2</p></div>
+    <div><p>© نیازیار — تمامی حقوق محفوظ است.</p><p>نسخه رابط کاربری هماهنگ با API v20.3.0</p></div>
   </div>
 </footer>
 
+<!-- مودال ورود / ثبت‌نام -->
 <div class="modal-backdrop" id="authModal" onclick="if(event.target===this)closeModal('authModal')">
   <div class="modal">
     <div class="modal-head"><h2>ورود به نیازیار</h2><button class="icon-btn" onclick="closeModal('authModal')">✕</button></div>
@@ -269,58 +296,155 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
+<!-- مودال ثبت کسب‌وکار -->
 <div class="modal-backdrop" id="businessModal" onclick="if(event.target===this)closeModal('businessModal')">
   <div class="modal">
     <div class="modal-head"><h2>ثبت کسب‌وکار جدید</h2><button class="icon-btn" onclick="closeModal('businessModal')">✕</button></div>
     <form id="businessForm" onsubmit="submitBusiness(event)">
-      <div class="field"><label>نام کسب‌وکار *</label><input name="business_name" required maxlength="150"></div>
-      <div class="field"><label>دسته‌بندی اصلی *</label><select name="category_id" id="bizCategory" required onchange="fillHierarchy('biz')"></select></div>
-      <div class="form-grid">
-        <div class="field"><label>زیر‌دسته</label><select name="subcategory_id" id="bizSubcategory" onchange="fillHierarchy('biz')"><option value="">انتخاب نشده</option></select></div>
-        <div class="field"><label>زیرشاخه</label><select name="subbranch_id" id="bizSubbranch"><option value="">انتخاب نشده</option></select></div>
-      </div>
+      <div class="field"><label>نام کسب‌وکار یا عنوان شغل * (مثلاً مغازه پلاسکو مفتک یا وکیل دادگستری)</label><input name="business_name" required maxlength="150" placeholder="نام مغازه یا عنوان شغل شما"></div>
       <div class="form-grid">
         <div class="field"><label>استان</label><select name="province_id" id="bizProvince" onchange="fillCities('biz')"></select></div>
         <div class="field"><label>شهر</label><select name="city_id" id="bizCity"></select></div>
       </div>
       <div class="form-grid">
-        <div class="field"><label>موبایل</label><input name="mobile" inputmode="tel" placeholder="09xxxxxxxxx"></div>
+        <div class="field"><label>موبایل *</label><input name="mobile" inputmode="tel" placeholder="09xxxxxxxxx" required></div>
         <div class="field"><label>تلفن ثابت</label><input name="phone" inputmode="tel"></div>
       </div>
-      <div class="field"><label>نشانی</label><input name="address" maxlength="500"></div>
-      <div class="field"><label>معرفی کسب‌وکار</label><textarea name="business_description" maxlength="3000"></textarea></div>
-      <div class="form-grid">
-        <div class="field"><label>وب‌سایت</label><input name="website" type="url" placeholder="https://"></div>
-        <div class="field"><label>اینستاگرام</label><input name="instagram" placeholder="@username"></div>
+      <div class="field"><label>آدرس دقیق کسب‌وکار *</label><input name="address" maxlength="500" required></div>
+      <div class="field"><label>توضیحات درباره کسب‌وکار (سابقه، تخصص و...)</label><textarea name="business_description" maxlength="3000"></textarea></div>
+      <div class="field" style="background:#f8fafc;padding:12px;border-radius:12px;border:1px dashed #cbd5e1">
+        <label style="color:var(--blue)">افزودن عکس مغازه/کسب‌وکار (اختیاری)</label>
+        <input type="file" id="bizImagesInput" accept="image/*" multiple style="border:0;padding:0;background:transparent">
+        <small style="color:var(--muted);display:block;margin-top:5px">اولین تصویر به عنوان لوگو ثبت می‌شود؛ بقیه به گالری می‌روند.</small>
       </div>
-      <button class="btn btn-primary" style="width:100%">ثبت کسب‌وکار</button>
+      <button class="btn btn-primary" id="submitBizBtn" style="width:100%">ثبت کسب‌وکار</button>
     </form>
   </div>
 </div>
 
+<!-- مودال ویرایش کسب‌وکار -->
+<div class="modal-backdrop" id="businessEditModal" onclick="if(event.target===this)closeModal('businessEditModal')">
+  <div class="modal" style="width:min(680px,100%)">
+    <div class="modal-head"><h2>ویرایش کسب‌وکار</h2><button class="icon-btn" onclick="closeModal('businessEditModal')">✕</button></div>
+    <form id="businessEditForm" onsubmit="submitBusinessEdit(event)">
+      <input type="hidden" name="business_id" id="editBizId">
+      <div class="field"><label>نام کسب‌وکار *</label><input name="business_name" id="editBizName" required maxlength="150"></div>
+      <div class="form-grid">
+        <div class="field"><label>استان</label><select name="province_id" id="editBizProvince" onchange="fillCities('editBiz')"></select></div>
+        <div class="field"><label>شهر</label><select name="city_id" id="editBizCity"></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>موبایل *</label><input name="mobile" id="editBizMobile" inputmode="tel" required></div>
+        <div class="field"><label>تلفن ثابت</label><input name="phone" id="editBizPhone" inputmode="tel"></div>
+      </div>
+      <div class="field"><label>آدرس</label><input name="address" id="editBizAddress" maxlength="1000"></div>
+      <div class="form-grid">
+        <div class="field"><label>وب‌سایت</label><input name="website" id="editBizWebsite" maxlength="500" placeholder="https://..."></div>
+        <div class="field"><label>اینستاگرام</label><input name="instagram" id="editBizInstagram" maxlength="500" placeholder="@username"></div>
+      </div>
+      <div class="field"><label>ساعات کاری</label><input name="working_hours" id="editBizHours" maxlength="500" placeholder="۹ صبح تا ۹ شب"></div>
+      <div class="field"><label>توضیحات</label><textarea name="business_description" id="editBizDesc" maxlength="3000"></textarea></div>
+      <button class="btn btn-primary" id="submitBizEditBtn" style="width:100%">ذخیره تغییرات</button>
+    </form>
+
+    <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--line)">
+      <h3 style="margin:0 0 12px">مدیریت تصاویر</h3>
+      <div class="media-manager">
+        <div class="media-section">
+          <div class="media-head">
+            <h4>لوگوی کسب‌وکار</h4>
+            <label class="media-upload-btn">＋ آپلود لوگو
+              <input type="file" accept="image/*" hidden onchange="handleBizMediaUpload(this,'logo')">
+            </label>
+          </div>
+          <div class="media-grid" id="bizLogoArea"></div>
+        </div>
+        <div class="media-section">
+          <div class="media-head">
+            <h4>کاور کسب‌وکار</h4>
+            <label class="media-upload-btn">＋ آپلود کاور
+              <input type="file" accept="image/*" hidden onchange="handleBizMediaUpload(this,'cover')">
+            </label>
+          </div>
+          <div class="media-grid" id="bizCoverArea"></div>
+        </div>
+        <div class="media-section">
+          <div class="media-head">
+            <h4>گالری تصاویر</h4>
+            <label class="media-upload-btn">＋ افزودن تصویر
+              <input type="file" accept="image/*" multiple hidden onchange="handleBizMediaUpload(this,'gallery')">
+            </label>
+          </div>
+          <div class="media-grid" id="bizGalleryArea"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال ثبت آگهی -->
 <div class="modal-backdrop" id="serviceModal" onclick="if(event.target===this)closeModal('serviceModal')">
   <div class="modal">
-    <div class="modal-head"><h2>ثبت محصول یا خدمت</h2><button class="icon-btn" onclick="closeModal('serviceModal')">✕</button></div>
-    <form id="serviceForm" onsubmit="submitService(event)">
-      <div class="field"><label>کسب‌وکار</label><select name="business_id" id="serviceBusiness" required onchange="selectServiceBusiness()"></select></div>
-      <div class="field"><label>نوع مورد</label><select name="item_type"><option value="service">خدمت</option><option value="product">محصول</option><option value="menu">آیتم منو</option></select></div>
-      <div class="field"><label>عنوان محصول یا خدمت *</label><input name="item_name" required minlength="2" maxlength="100"></div>
-      <div class="field"><label>دسته‌بندی مجاز این کسب‌وکار</label><select name="category_id" id="serviceCategory" required onchange="fillHierarchy('service')"></select></div>
+    <div class="modal-head"><h2>ثبت آگهی جدید</h2><button class="icon-btn" onclick="closeModal('serviceModal')">✕</button></div>
+    <form id="serviceForm" onsubmit="submitService(event)" enctype="multipart/form-data">
+      <div class="field"><label>کسب‌وکار شما *</label><select name="business_id" id="serviceBusiness" required onchange="selectServiceBusiness()"></select></div>
+      <div class="field"><label>عنوان آگهی (محصول/خدمت) *</label><input name="item_name" required minlength="2" maxlength="100" placeholder="مثلا: لگن پلاستیکی"></div>
+      <div class="field"><label>دسته‌بندی اصلی *</label><select name="category_id" id="serviceCategory" required onchange="fillHierarchy('service')"></select></div>
       <div class="form-grid">
         <div class="field"><label>زیر‌دسته</label><select name="subcategory_id" id="serviceSubcategory" onchange="fillHierarchy('service')"><option value="">انتخاب نشده</option></select></div>
         <div class="field"><label>زیرشاخه</label><select name="subbranch_id" id="serviceSubbranch"><option value="">انتخاب نشده</option></select></div>
       </div>
       <div class="form-grid">
-        <div class="field"><label>قیمت</label><input name="price" inputmode="decimal" placeholder="مثلاً 250000"></div>
-        <div class="field"><label>نوع قیمت</label><select name="price_type"><option value="fixed">قیمت ثابت</option><option value="starting_from">شروع از</option><option value="negotiable">توافقی</option><option value="contact">تماس بگیرید</option><option value="free">رایگان</option></select></div>
+        <div class="field"><label>قیمت (تومان)</label><input name="price" id="servicePrice" inputmode="decimal" placeholder="مثلاً 250000"></div>
+        <div class="field"><label>نوع قیمت</label><select name="price_type" id="servicePriceType" onchange="togglePriceRequired('service')"><option value="fixed">قیمت ثابت</option><option value="starting_from">شروع از</option><option value="negotiable">توافقی</option><option value="contact">تماس بگیرید</option></select></div>
       </div>
-      <div class="field"><label>توضیحات</label><textarea name="description" maxlength="3000"></textarea></div>
-      <div class="form-grid">
-        <div class="field"><label>وضعیت موجودی</label><select name="availability"><option value="available">موجود / فعال</option><option value="unavailable">ناموجود</option><option value="on_request">با سفارش</option><option value="preorder">پیش‌سفارش</option></select></div>
-        <div class="field"><label>برند (اختیاری)</label><input name="brand" maxlength="100"></div>
+      <div class="field"><label>مشخصات محصول یا توضیحات</label><textarea name="description" maxlength="3000"></textarea></div>
+      <div class="field" style="background:#f8fafc;padding:12px;border-radius:12px;border:1px dashed #cbd5e1">
+        <label style="color:var(--blue)">افزودن عکس محصول/خدمت (اختیاری - حداکثر ۵ عکس)</label>
+        <input type="file" id="adImagesInput" accept="image/*" multiple style="border:0;padding:0;background:transparent">
+        <small style="color:var(--muted);display:block;margin-top:5px">فرمت‌های مجاز: JPG, PNG, WebP</small>
       </div>
-      <button class="btn btn-primary" style="width:100%">ثبت مورد</button>
+      <button class="btn btn-primary" id="submitAdBtn" style="width:100%">ثبت آگهی</button>
     </form>
+  </div>
+</div>
+
+<!-- مودال ویرایش آگهی -->
+<div class="modal-backdrop" id="serviceEditModal" onclick="if(event.target===this)closeModal('serviceEditModal')">
+  <div class="modal" style="width:min(680px,100%)">
+    <div class="modal-head"><h2>ویرایش آگهی</h2><button class="icon-btn" onclick="closeModal('serviceEditModal')">✕</button></div>
+    <form id="serviceEditForm" onsubmit="submitServiceEdit(event)">
+      <input type="hidden" name="service_id" id="editSvcId">
+      <div class="field"><label>کسب‌وکار</label><input id="editSvcBusiness" readonly style="background:#f1f5f9;color:var(--muted)"></div>
+      <div class="field"><label>عنوان آگهی *</label><input name="item_name" id="editSvcName" required maxlength="150"></div>
+      <div class="field"><label>دسته‌بندی اصلی *</label><select name="category_id" id="editSvcCategory" required onchange="fillHierarchy('editSvc')"></select></div>
+      <div class="form-grid">
+        <div class="field"><label>زیر‌دسته</label><select name="subcategory_id" id="editSvcSubcategory" onchange="fillHierarchy('editSvc')"><option value="">انتخاب نشده</option></select></div>
+        <div class="field"><label>زیرشاخه</label><select name="subbranch_id" id="editSvcSubbranch"><option value="">انتخاب نشده</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>قیمت (تومان)</label><input name="price" id="editSvcPrice" inputmode="decimal"></div>
+        <div class="field"><label>نوع قیمت</label><select name="price_type" id="editSvcPriceType" onchange="togglePriceRequired('editSvc')"><option value="fixed">قیمت ثابت</option><option value="starting_from">شروع از</option><option value="negotiable">توافقی</option><option value="contact">تماس بگیرید</option></select></div>
+      </div>
+      <div class="field"><label>نوع آگهی</label><select name="item_type" id="editSvcType"><option value="service">خدمت</option><option value="product">محصول</option><option value="menu_item">آیتم منو</option></select></div>
+      <div class="field"><label>توضیحات</label><textarea name="description" id="editSvcDesc" maxlength="3000"></textarea></div>
+      <button class="btn btn-primary" id="submitSvcEditBtn" style="width:100%">ذخیره تغییرات</button>
+    </form>
+
+    <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--line)">
+      <h3 style="margin:0 0 12px">تصاویر آگهی</h3>
+      <div class="media-manager">
+        <div class="media-section">
+          <div class="media-head">
+            <h4>تصاویر آگهی (حداکثر ۵)</h4>
+            <label class="media-upload-btn">＋ افزودن تصویر
+              <input type="file" accept="image/*" multiple hidden onchange="handleSvcMediaUpload(this)">
+            </label>
+          </div>
+          <div class="media-grid" id="svcMediaArea"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -328,31 +452,34 @@ a{color:inherit;text-decoration:none}
 
 <script>
 "use strict";
-const API_URL = "https://script.google.com/macros/s/AKfycbz9OHVqxhMgUTHQu5_oyflamfku6w8MzFFIisUiBJ8wPCjqTH8avbC6rQTOUTypYBdp/exec";
-const TOKEN_KEY = "niyazyar_token_v20_2_2";
+// ✅ آدرس جدید API
+const API_URL = "https://script.google.com/macros/s/AKfycbx79YZUYbRU6aotYgP0n6WxJmgUjIfVM2_8JOo65KHLtgiJALZLh_T2xb_b_8kgIDLxUA/exec";
+const TOKEN_KEY = "niyazyar_token_v20_3_0";
 const state = {
   token: localStorage.getItem(TOKEN_KEY) || "",
   user: null, categories: [], subcategories: [], subbranches: [], locations: [],
   provinces: [], cities: [], businesses: [], myServices: [], messages: [],
-  currentCategory: null, currentSubcategory: null, currentPage: 1,
-  lastSearch: {}, authMode: "login", activeBusiness: null
+  currentCategory: null, currentSubcategory: null, currentPage: 1, currentServiceId: null,
+  lastSearch: {}, authMode: "login", activeBusiness: null,
+  browseFilters: {q:"",province_id:"",city_id:"",sort:"newest"},
+  editingBizId: null, editBizMedia: [],
+  editingSvcId: null, editSvcMedia: []
 };
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const faNum = value => Number(value || 0).toLocaleString("fa-IR");
 function toast(message,type=""){const el=document.createElement("div");el.className="toast "+type;el.textContent=message;$("toastWrap").appendChild(el);setTimeout(()=>el.remove(),4200)}
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
 function closeModal(id){$(id).classList.remove("show")}
 function openModal(id){$(id).classList.add("show")}
 function togglePassword(id,btn){const input=$(id);input.type=input.type==="password"?"text":"password";btn.textContent=input.type==="password"?"◉":"◎"}
 function iconFor(cat){const s=(cat.category_slug||"")+" "+(cat.category_name||"");const map=[[/food|restaurant|cafe|خوراک|غذا|کافه/,"🍽"],[/shop|store|فروشگاه|مغازه/,"🛍"],[/health|clinic|پزشک|درمان|سلامت/,"✚"],[/beauty|salon|زیبایی/,"✂"],[/auto|transport|خودرو|حمل/,"🚗"],[/real-estate|املاک/,"🏠"],[/construction|technical|فنی|ساختمان/,"🔧"],[/travel|tour|سفر/,"✈"],[/sport|recreation|ورزش/,"⚽"],[/education|آموزش/,"🎓"],[/financial|legal|مالی|حقوقی/,"⚖"],[/culture|handicraft|فرهنگ|صنایع دستی/,"🎨"],[/media|advertising|رسانه|تبلیغات/,"📣"],[/agriculture|کشاورزی|دامپروری/,"🌱"],[/pet|veterinary|حیوان/,"🐾"],[/event|ceremony|مراسم/,"🎉"],[/home-general|منزل|عمومی/,"🏡"],[/manufacturing|industry|تولید|صنایع/,"🏭"]];for(const [re,ic] of map)if(re.test(s))return ic;return cat.icon||"◈"}
+
 function normalizeEnvelope(json){
   if(!json || typeof json!=="object") throw new Error("پاسخ سرور قابل‌خواندن نیست.");
   if(json.ok===false || json.success===false) throw new Error(json.message||json.error||"درخواست ناموفق بود.");
-  let d=json.data;
-  if(d===undefined && json.result!==undefined)d=json.result;
-  return {root:json,data:d};
+  return {root:json, data: json.data || json.result};
 }
+
 async function apiGet(action,params={}){
   const url=new URL(API_URL);url.searchParams.set("action",action);
   Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")url.searchParams.set(k,typeof v==="object"?JSON.stringify(v):String(v))});
@@ -360,6 +487,7 @@ async function apiGet(action,params={}){
   const text=await res.text();let json;try{json=JSON.parse(text)}catch(e){throw new Error("پاسخ API JSON معتبر نیست. ممکن است آدرس استقرار یا دسترسی وب‌اپ مشکل داشته باشد.")};
   return normalizeEnvelope(json);
 }
+
 async function apiPost(action,payload={}){
   const body=Object.assign({action},payload);
   if(state.token && body.token===undefined)body.token=state.token;
@@ -367,119 +495,213 @@ async function apiPost(action,payload={}){
   const text=await res.text();let json;try{json=JSON.parse(text)}catch(e){throw new Error("پاسخ POST سرور JSON معتبر نیست؛ اتصال یا مجوز Web App را بررسی کن.")};
   return normalizeEnvelope(json);
 }
+
 function extractArray(data,keys=[]){
   if(Array.isArray(data))return data;
   if(data&&typeof data==="object"){for(const k of keys){if(Array.isArray(data[k]))return data[k]}if(Array.isArray(data.data))return data.data;if(Array.isArray(data.items))return data.items}
   return [];
 }
+
+// ==========================================
+// Navigation & History API
+// ==========================================
+let isHandlingPopState = false;
+
+function navigate(viewId, push = true) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = $(viewId);
+  if (target) target.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (push && !isHandlingPopState) {
+    let histState = { view: viewId };
+    if (viewId === 'browseView') {
+      histState.categoryId = state.currentCategory?.category_id || "";
+      histState.subcategoryId = state.currentSubcategory?.subcategory_id || "";
+      histState.browseFilters = state.browseFilters;
+    } else if (viewId === 'searchView') {
+      histState.lastSearch = state.lastSearch || {};
+      histState.page = state.currentPage || 1;
+    } else if (viewId === 'detailView') {
+      histState.serviceId = state.currentServiceId || "";
+    }
+    history.pushState(histState, "");
+  }
+}
+
+window.addEventListener("popstate", function(e) {
+  isHandlingPopState = true;
+  const histState = e.state;
+  if (!histState || !histState.view) { navigate("homeView", false); isHandlingPopState = false; return; }
+
+  if (histState.view === 'homeView') { navigate("homeView", false); }
+  else if (histState.view === 'browseView') {
+    if (histState.categoryId) {
+      state.currentCategory = state.categories.find(c => String(c.category_id) === String(histState.categoryId));
+      if (histState.subcategoryId) { state.currentSubcategory = state.subcategories.find(s => String(s.subcategory_id) === String(histState.subcategoryId)); } else { state.currentSubcategory = null; }
+      state.browseFilters = histState.browseFilters || {q:"",province_id:"",city_id:"",sort:"newest"};
+      renderBrowse(); navigate("browseView", false); loadBrowseAds();
+    } else { navigate("homeView", false); }
+  }
+  else if (histState.view === 'searchView') { state.lastSearch = histState.lastSearch || {}; state.currentPage = histState.page || 1; runSearch(state.lastSearch, state.currentPage, false); }
+  else if (histState.view === 'detailView') { if (histState.serviceId) { openService(histState.serviceId, false); } else { navigate("homeView", false); } }
+  else if (histState.view === 'dashboardView') { openDashboard(false); }
+  isHandlingPopState = false;
+});
+
+// ==========================================
+// Init
+// ==========================================
 async function init(){
+  history.replaceState({ view: 'homeView' }, "");
   await Promise.allSettled([loadCategories(),loadLocations()]);
   loadLatest();
   updateAuthNav();
   if(state.token)loadProfile().catch(()=>{state.token="";localStorage.removeItem(TOKEN_KEY);updateAuthNav()});
 }
+
 async function loadCategories(force=false){
-  const area=$("categoryArea");if(force)area.innerHTML='<div class="loading"><span class="spinner"></span> در حال تازه‌سازی...</div>';
+  const area=$("quickCategories");
+  if(force)area.innerHTML='<div class="quick-chip" style="grid-column:1/-1">در حال تازه‌سازی دسته‌بندی‌ها...</div>';
   try{
     const r=await apiGet("categories_tree");
-    const d=r.data||{};
+    const d=r.root||{};
     state.categories=extractArray(d,["categories"]);
     state.subcategories=extractArray(d,["subcategories"]);
     state.subbranches=extractArray(d,["subbranches"]);
-    state.categories.sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));
-    renderCategories();
-    if(!state.categories.length){
-      area.innerHTML='<div class="empty-box"><div class="empty-symbol">▦</div><b>دسته‌بندی اصلی از سرور دریافت نشد.</b><p>اتصال برقرار است، اما آرایه categories خالی است.</p><button class="btn btn-primary" onclick="loadCategories(true)">تلاش دوباره</button></div>';
-    }
+    const sortRows=(a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0);
+    state.categories.sort(sortRows); state.subcategories.sort(sortRows); state.subbranches.sort(sortRows);
+    renderQuickCategories();
   }catch(e){
-    area.innerHTML=`<div class="empty-box"><div class="empty-symbol">⚠</div><b>دریافت دسته‌بندی‌ها ناموفق بود.</b><p>${esc(e.message)}</p><button class="btn btn-primary" onclick="loadCategories(true)">تلاش دوباره</button></div>`;
+    area.innerHTML=`<div class="quick-chip" style="grid-column:1/-1;white-space:normal">دریافت دسته‌بندی‌ها ناموفق بود: ${esc(e.message)} <button class="btn btn-light" onclick="loadCategories(true)">تلاش دوباره</button></div>`;
     toast(e.message,"error");
   }
 }
-function renderCategories(){
-  const area=$("categoryArea");
-  if(!state.categories.length)return;
-  area.innerHTML='<div class="category-grid">'+state.categories.map(c=>`
-    <button class="category-card" onclick="openCategory('${esc(c.category_id)}')">
-      <span class="category-icon">${esc(iconFor(c))}</span>
-      <strong>${esc(c.category_name)}</strong>
-      <small>${state.subcategories.filter(s=>String(s.category_id)===String(c.category_id)).length.toLocaleString("fa-IR")} زیر‌دسته</small>
-    </button>`).join("")+'</div>';
+
+function renderQuickCategories(){
+  const area=$("quickCategories");
+  if(!state.categories.length){
+    area.innerHTML='<div class="quick-chip" style="grid-column:1/-1;white-space:normal">هنوز دسته‌بندی فعالی ثبت نشده است.</div>';
+    return;
+  }
+  const categories=state.categories.slice(0,18);
+  area.innerHTML=categories.map(c=>`<button class="quick-chip" onclick="openCategory('${esc(c.category_id)}')"><span class="quick-icon">${esc(iconFor(c))}</span><span>${esc(c.category_name||"دسته‌بندی")}</span></button>`).join("");
 }
+
 async function loadLocations(){
   try{
-    const r=await apiGet("locations");state.locations=extractArray(r.data,["locations"]);
-    state.provinces=state.locations.filter(x=>String(x.location_type).toLowerCase()==="province").sort(sortOrder);
-    state.cities=state.locations.filter(x=>String(x.location_type).toLowerCase()==="city").sort(sortOrder);
+    const r=await apiGet("locations");
+    state.locations=extractArray(r.root,["locations", "data"]);
+    state.provinces = state.locations.filter(x => { const t = String(x.location_type || "").trim().toLowerCase(); return t === "province" || t === "استان"; }).sort(sortOrder);
+    state.cities = state.locations.filter(x => { const t = String(x.location_type || "").trim().toLowerCase(); return t === "city" || t === "شهر"; }).sort(sortOrder);
     fillLocationSelects();
-  }catch(e){console.warn("locations:",e.message)}
+  }catch(e){ console.warn("locations:",e.message); }
 }
+
 function sortOrder(a,b){return Number(a.sort_order||0)-Number(b.sort_order||0)}
+
 function fillLocationSelects(){
-  const opts='<option value="">همه استان‌ها</option>'+state.provinces.map(p=>`<option value="${esc(p.location_id)}">${esc(p.location_name)}</option>`).join("");
-  if($("filterProvince"))$("filterProvince").innerHTML=opts;
-  ["bizProvince"].forEach(id=>{if($(id))$(id).innerHTML=opts.replace("همه استان‌ها","انتخاب استان")});
-  if($("filterCity"))$("filterCity").innerHTML='<option value="">همه شهرها</option>';
-  if($("bizCity"))$("bizCity").innerHTML='<option value="">انتخاب شهر</option>';
+  if(!state.provinces.length) return;
+  const allProv = '<option value="">همه استان‌ها</option>' + state.provinces.map(p=>`<option value="${esc(p.location_id)}">${esc(p.location_name)}</option>`).join("");
+  const selProv = allProv.replace("همه استان‌ها", "انتخاب استان");
+  ["filterProvince","browseProvince"].forEach(id => { if($(id)) $(id).innerHTML = allProv; });
+  ["bizProvince","editBizProvince"].forEach(id => { if($(id)) $(id).innerHTML = selProv; });
+  ["filterCity","browseCity"].forEach(id => { if($(id)) $(id).innerHTML = '<option value="">همه شهرها</option>'; });
+  ["bizCity","editBizCity"].forEach(id => { if($(id)) $(id).innerHTML = '<option value="">انتخاب شهر</option>'; });
 }
+
 function fillCities(prefix){
-  const province=$(prefix==="biz"?"bizProvince":"filterProvince").value;
-  const cityEl=$(prefix==="biz"?"bizCity":"filterCity");
-  const empty=prefix==="biz"?"انتخاب شهر":"همه شهرها";
-  cityEl.innerHTML=`<option value="">${empty}</option>`+state.cities.filter(c=>String(c.parent_id)===String(province)).map(c=>`<option value="${esc(c.location_id)}">${esc(c.location_name)}</option>`).join("");
+  const map = {
+    biz: ["bizProvince", "bizCity", "انتخاب شهر"],
+    browse: ["browseProvince", "browseCity", "همه شهرها"],
+    filter: ["filterProvince", "filterCity", "همه شهرها"],
+    editBiz: ["editBizProvince", "editBizCity", "انتخاب شهر"]
+  };
+  const cfg = map[prefix];
+  if (!cfg) return;
+  const provinceId = $(cfg[0])?.value || "";
+  const cityEl = $(cfg[1]);
+  if (!cityEl) return;
+  cityEl.innerHTML = `<option value="">${cfg[2]}</option>` + state.cities.filter(c => String(c.parent_id) === String(provinceId)).map(c => `<option value="${esc(c.location_id)}">${esc(c.location_name)}</option>`).join("");
 }
-function scrollToCategories(){goHome();setTimeout(()=>$("categorySection").scrollIntoView({behavior:"smooth"}),80)}
-function showSearch(){showView("searchView");$("filterQuery").focus()}
-function goHome(){showView("homeView")}
+
+function scrollToCategories(){goHome();setTimeout(()=>$("quickCategories").scrollIntoView({behavior:"smooth",block:"center"}),80)}
+function showSearch(){ navigate("searchView", true); $("filterQuery").focus(); }
+function goHome(isPush = true){ navigate("homeView", isPush); }
+
 function openCategory(id){
-  const cat=state.categories.find(x=>String(x.category_id)===String(id));if(!cat)return;
-  state.currentCategory=cat;state.currentSubcategory=null;
-  const subs=state.subcategories.filter(s=>String(s.category_id)===String(id)).sort(sortOrder);
-  if(!subs.length){runSearch({category_id:id,category_name:cat.category_name});return}
-  renderBrowse();showView("browseView");
+  const cat=state.categories.find(x=>String(x.category_id).trim()===String(id).trim());if(!cat)return;
+  state.currentCategory=cat;state.currentSubcategory=null; state.browseFilters={q:"",province_id:"",city_id:"",sort:"newest"};
+  renderBrowse(); navigate("browseView", true); loadBrowseAds();
 }
+
 function openSubcategory(id){
-  const sub=state.subcategories.find(x=>String(x.subcategory_id)===String(id));if(!sub)return;
-  state.currentSubcategory=sub;
-  const branches=state.subbranches.filter(b=>String(b.subcategory_id)===String(id)).sort(sortOrder);
-  if(!branches.length){runSearch({category_id:state.currentCategory.category_id,subcategory_id:id,category_name:state.currentCategory.category_name,subcategory_name:sub.subcategory_name});return}
-  renderBrowse();showView("browseView");
+  const sub=state.subcategories.find(x=>String(x.subcategory_id).trim()===String(id).trim());if(!sub)return;
+  state.currentSubcategory=sub; state.browseFilters={q:"",province_id:"",city_id:"",sort:"newest"};
+  renderBrowse(); navigate("browseView", true); loadBrowseAds();
 }
+
 function renderBrowse(){
   const cat=state.currentCategory,sub=state.currentSubcategory;
+  if(!cat)return;
   $("browseBreadcrumb").innerHTML=`<button onclick="goHome()">صفحه اصلی</button><span>›</span><button onclick="openCategory('${esc(cat.category_id)}')">${esc(cat.category_name)}</button>${sub?`<span>›</span><span>${esc(sub.subcategory_name)}</span>`:""}`;
   if(!sub){
-    $("browseTitle").textContent=cat.category_name;$("browseSubtitle").textContent="یک زیر‌دسته را انتخاب کن.";
+    $("browseTitle").textContent="انتخاب زیر‌دسته";
+    $("browseSubtitle").textContent=`زیر‌دسته‌های ${cat.category_name}؛ یکی را انتخاب کن یا آگهی‌های مرتبط را پایین‌تر ببین.`;
     const items=state.subcategories.filter(s=>String(s.category_id)===String(cat.category_id)).sort(sortOrder);
-    $("browseArea").innerHTML='<div class="sub-grid">'+items.map(s=>`<button class="sub-card" onclick="openSubcategory('${esc(s.subcategory_id)}')"><span class="sub-icon">${esc(s.icon||"›")}</span><b>${esc(s.subcategory_name)}</b></button>`).join("")+'</div>';
+    $("browseArea").innerHTML=items.length?'<div class="sub-grid">'+items.map(s=>`<button class="sub-card" onclick="openSubcategory('${esc(s.subcategory_id)}')"><span class="sub-icon">${esc(s.icon||"›")}</span><b>${esc(s.subcategory_name)}</b></button>`).join("")+'</div>':'<div class="empty-box">برای این دسته‌بندی هنوز زیر‌دسته‌ای ثبت نشده است.</div>';
+    $("browseAdsTitle").textContent=`آگهی‌های ${cat.category_name}`;
   }else{
-    $("browseTitle").textContent=sub.subcategory_name;$("browseSubtitle").textContent="زیرشاخه موردنظر را انتخاب کن.";
+    $("browseTitle").textContent="انتخاب زیرشاخه";
+    $("browseSubtitle").textContent=`زیرشاخه‌های ${sub.subcategory_name} و آگهی‌های مرتبط`;
     const items=state.subbranches.filter(b=>String(b.subcategory_id)===String(sub.subcategory_id)).sort(sortOrder);
-    $("browseArea").innerHTML='<div class="sub-grid">'+items.map(b=>`<button class="sub-card" onclick="runSearch({category_id:'${esc(cat.category_id)}',subcategory_id:'${esc(sub.subcategory_id)}',subbranch_id:'${esc(b.subbranch_id)}',category_name:'${esc(cat.category_name)}',subcategory_name:'${esc(sub.subcategory_name)}'})"><span class="sub-icon">${esc(b.icon||"›")}</span><b>${esc(b.subbranch_name)}</b></button>`).join("")+'</div>';
+    $("browseArea").innerHTML=items.length?'<div class="sub-grid">'+items.map(b=>`<button class="sub-card" onclick="runSearch({category_id:'${esc(cat.category_id)}',subcategory_id:'${esc(sub.subcategory_id)}',subbranch_id:'${esc(b.subbranch_id)}',category_name:'${esc(cat.category_name)}',subcategory_name:'${esc(sub.subcategory_name)}'})"><span class="sub-icon">${esc(b.icon||"›")}</span><b>${esc(b.subbranch_name)}</b></button>`).join("")+'</div>':'<div class="empty-box">برای این زیر‌دسته زیرشاخهٔ جداگانه‌ای ثبت نشده است؛ آگهی‌های مرتبط را در پایین ببین.</div>';
+    $("browseAdsTitle").textContent=`آگهی‌های ${sub.subcategory_name}`;
   }
+  $("browseQuery").value=state.browseFilters.q||""; $("browseProvince").value=state.browseFilters.province_id||"";
+  fillCities("browse"); $("browseCity").value=state.browseFilters.city_id||""; $("browseSort").value=state.browseFilters.sort||"newest";
 }
+
+function applyBrowseFilters(){
+  state.browseFilters={q:$("browseQuery").value.trim(),province_id:$("browseProvince").value,city_id:$("browseCity").value,sort:$("browseSort").value};
+  loadBrowseAds();
+}
+
+async function loadBrowseAds(){
+  const target=$("browseAdsArea");if(!target||!state.currentCategory)return;
+  target.innerHTML='<div class="loading"><span class="spinner"></span> در حال دریافت آگهی‌های مرتبط...</div>';
+  const f=state.browseFilters||{};
+  const params={category_id:state.currentCategory.category_id,subcategory_id:state.currentSubcategory?.subcategory_id,q:f.q,province_id:f.province_id,city_id:f.city_id,sort:f.sort||"newest",page:1,limit:12};
+  try{
+    const r=await apiGet("search_services",params);
+    const items=extractArray(r.root,["data","items","results"]);
+    renderProducts(target,items,"هنوز آگهی یا خدمتی در این دسته‌بندی ثبت نشده است.");
+  }catch(e){target.innerHTML=`<div class="empty-box">دریافت آگهی‌های این دسته‌بندی ناموفق بود: ${esc(e.message)}</div>`}
+}
+
 function submitSearch(e){e.preventDefault();runSearch({q:$("heroQuery").value.trim()})}
 function quickSearch(q){$("heroQuery").value=q;runSearch({q})}
-function applyFilters(){
-  runSearch(Object.assign({},state.lastSearch,{q:$("filterQuery").value.trim(),province_id:$("filterProvince").value,city_id:$("filterCity").value,sort:$("filterSort").value}));
-}
-async function runSearch(filters={},page=1){
-  state.lastSearch=Object.assign({},filters);state.currentPage=page;showView("searchView");
+function applyFilters(){ runSearch(Object.assign({},state.lastSearch,{q:$("filterQuery").value.trim(),province_id:$("filterProvince").value,city_id:$("filterCity").value,sort:$("filterSort").value})); }
+
+async function runSearch(filters={}, page=1, isPush=true){
+  state.lastSearch=Object.assign({},filters); state.currentPage=page; navigate("searchView", isPush);
   $("filterQuery").value=filters.q||"";$("filterProvince").value=filters.province_id||"";fillCities("filter");$("filterCity").value=filters.city_id||"";$("filterSort").value=filters.sort||"newest";
   $("resultsArea").innerHTML='<div class="loading"><span class="spinner"></span> در حال جست‌وجو...</div>';$("paginationArea").innerHTML="";
   const params={q:filters.q,category_id:filters.category_id,subcategory_id:filters.subcategory_id,subbranch_id:filters.subbranch_id,province_id:filters.province_id,city_id:filters.city_id,sort:filters.sort||"newest",page,limit:12};
   try{
-    const r=await apiGet("search_services",params),root=r.root||{},items=extractArray(r.data,["items","results"]);
+    const r=await apiGet("search_services",params),root=r.root||{},items=extractArray(root,["data","items","results"]);
     $("searchSummary").textContent=`${faNum(root.total??items.length)} نتیجه پیدا شد${filters.category_name?" در "+filters.category_name:""}`;
     renderProducts($("resultsArea"),items,"موردی مطابق جست‌وجو پیدا نشد.");
-    const pages=Number(root.pages||1);
+    const pages=Math.ceil((root.total||items.length)/12) || 1;
     if(pages>1)$("paginationArea").innerHTML=`<button class="btn btn-light" ${page<=1?"disabled":""} onclick="runSearch(state.lastSearch,${page-1})">قبلی</button><span>صفحه ${faNum(page)} از ${faNum(pages)}</span><button class="btn btn-light" ${page>=pages?"disabled":""} onclick="runSearch(state.lastSearch,${page+1})">بعدی</button>`;
   }catch(e){$("resultsArea").innerHTML=`<div class="empty-box">خطا در جست‌وجو: ${esc(e.message)}</div>`}
 }
+
 async function loadLatest(){
-  try{const r=await apiGet("search_services",{sort:"newest",page:1,limit:8});const items=extractArray(r.data,["items","results"]);renderProducts($("latestArea"),items,"هنوز محصول یا خدمتی ثبت نشده است.")}
+  try{const r=await apiGet("search_services",{sort:"newest",page:1,limit:8});const items=extractArray(r.root,["data","items","results"]);renderProducts($("latestArea"),items,"هنوز محصول یا خدمتی ثبت نشده است.")}
   catch(e){$("latestArea").innerHTML='<div class="empty-box">در حال حاضر دریافت آخرین موارد ممکن نیست.</div>'}
 }
+
 function renderProducts(target,items,emptyText){
   if(!items.length){target.innerHTML=`<div class="empty-box"><div class="empty-symbol">⌕</div>${esc(emptyText)}</div>`;return}
   target.innerHTML='<div class="product-grid">'+items.map(item=>{
@@ -493,37 +715,89 @@ function renderProducts(target,items,emptyText){
       <div class="business-strip"><span>⌖</span>${esc(b.address||"مشاهده جزئیات")}</div></div></article>`;
   }).join("")+'</div>';
 }
-function itemTypeLabel(t){return t==="product"?"محصول":t==="menu"?"آیتم منو":"خدمت"}
+
+function itemTypeLabel(t){return t==="product"?"محصول":t==="menu_item"||t==="menu"?"آیتم منو":"خدمت"}
 function priceLabel(s){
   const p=Number(s.price||0);
   if(s.price_type==="free")return "رایگان";
   if(s.price_type==="contact"||s.price_type==="negotiable"||!s.price)return "تماس بگیرید";
   return (s.price_type==="starting_from"?"شروع از ":"")+faNum(p)+" تومان";
 }
-async function openService(id){
-  if(!id)return;showView("detailView");$("detailArea").innerHTML='<div class="loading"><span class="spinner"></span> در حال دریافت جزئیات...</div>';
+
+async function openService(id, isPush = true){
+  if(!id)return;
+  state.currentServiceId = id;
+  navigate("detailView", isPush);
+  $("detailArea").innerHTML='<div class="loading"><span class="spinner"></span> در حال دریافت جزئیات...</div>';
   try{
-    const r=await apiGet("service_details",{service_id:id});const d=r.data||{},s=d.service||d,b=d.business||{},media=Array.isArray(d.media)?d.media:[];
-    const image=s.image_url||(media[0]&&media[0].media_url)||"";
-    $("detailArea").innerHTML=`<div class="detail-layout"><div class="panel"><div class="detail-photo">${image?`<img src="${esc(image)}" alt="">`:"▧"}</div><div class="detail-title">${esc(s.item_name||"جزئیات مورد")}</div><span class="badge">${esc(itemTypeLabel(s.item_type))}</span><p class="detail-description">${esc(s.description||"توضیحی ثبت نشده است.")}</p><h3>${esc(priceLabel(s))}</h3></div>
-    <aside class="panel"><h3>اطلاعات کسب‌وکار</h3><b>${esc(b.business_name||"")}</b><p class="detail-description">${esc(b.address||"")}</p><p>${esc(b.mobile||b.phone||"")}</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>ارسال پیام</h3><form onsubmit="sendInquiry(event,'${esc(b.business_id||"")}','${esc(s.service_id||id)}')">
-    ${state.token?"":'<div class="field"><label>نام شما</label><input name="guest_name" required></div><div class="field"><label>شماره موبایل</label><input name="guest_phone" required inputmode="tel"></div>'}
-    <div class="field"><label>پیام</label><textarea name="message_text" required maxlength="2000" placeholder="متن پیام شما..."></textarea></div><button class="btn btn-primary" style="width:100%">ارسال پیام</button></form></aside></div>`;
+    const r=await apiGet("service_details",{service_id:id});const d=r.root||{},s=d.service||{},b=d.business||{},media=Array.isArray(d.media)?d.media:[];
+
+    let galleryHtml = "";
+    if (media.length > 0) {
+      galleryHtml = `<div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;margin-top:15px;">` +
+        media.map(m => `<img src="${esc(m.media_url)}" style="height:100px;width:100px;border-radius:10px;object-fit:contain;background:#f1f5f9;padding:4px;cursor:pointer;border:1px solid #ddd;flex:0 0 auto" onclick="document.getElementById('mainAdImage').src=this.src">`).join('') +
+      `</div>`;
+    }
+    const mainImage = s.image_url || (media[0]&&media[0].media_url) || "";
+
+    const advertiserName = b.advertiser_name || "کاربر نیازیار";
+    const location = [b.province_name, b.city_name].filter(Boolean).join("، ");
+    const contactPhone = b.mobile || b.phone || "";
+
+    $("detailArea").innerHTML=`<div class="detail-layout">
+      <div class="panel">
+        <div class="detail-photo">${mainImage?`<img id="mainAdImage" src="${esc(mainImage)}" alt="">`:"▧"}</div>
+        ${galleryHtml}
+        <div class="detail-title">${esc(s.item_name||"جزئیات مورد")}</div>
+        <span class="badge">${esc(itemTypeLabel(s.item_type))}</span>
+        <h3 style="color:var(--green); margin-top:15px;">${esc(priceLabel(s))}</h3>
+        <p class="detail-description" style="margin-top:15px;">${esc(s.description||"توضیحی ثبت نشده است.")}</p>
+      </div>
+      <aside class="panel">
+        <h3>اطلاعات آگهی‌دهنده</h3>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px;">
+          <div style="width:40px;height:40px;background:#eef4ff;color:var(--blue);border-radius:12px;display:grid;place-items:center;font-size:20px;">🏪</div>
+          <div>
+            <b>${esc(b.business_name||"کسب‌وکار")}</b>
+            <div class="product-meta">${esc(advertiserName)}</div>
+          </div>
+        </div>
+
+        <p class="detail-description" style="margin-bottom:10px;"><span style="font-weight:bold;">📍 موقعیت:</span> ${esc(location || "نامشخص")}</p>
+        <p class="detail-description" style="margin-bottom:20px;"><span style="font-weight:bold;">📌 آدرس:</span> ${esc(b.address||"ثبت نشده")}</p>
+
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+           <a href="tel:${esc(contactPhone)}" class="btn btn-green" style="flex:1;">📞 تماس تلفنی</a>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <h3>ارسال پیام به آگهی‌دهنده</h3>
+        <form onsubmit="sendInquiry(event,'${esc(b.business_id||"")}','${esc(s.service_id||id)}')">
+          ${state.token?"":'<div class="field"><label>نام شما</label><input name="guest_name" required></div><div class="field"><label>شماره موبایل</label><input name="guest_phone" required inputmode="tel"></div>'}
+          <div class="field"><label>متن پیام</label><textarea name="message_text" required maxlength="2000" placeholder="سلام، درباره این آگهی..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%">ارسال پیام</button>
+        </form>
+      </aside>
+    </div>`;
   }catch(e){$("detailArea").innerHTML=`<div class="empty-box">${esc(e.message)}</div>`}
 }
+
 async function sendInquiry(e,businessId,serviceId){
   e.preventDefault();const f=new FormData(e.target);const payload={business_id:businessId,service_id:serviceId,message_text:f.get("message_text")};
   if(!state.token){payload.guest_name=f.get("guest_name");payload.guest_phone=f.get("guest_phone")}
   try{await apiPost("send_message",payload);toast("پیام شما با موفقیت ارسال شد.","success");e.target.reset()}catch(err){toast(err.message,"error")}
 }
+
 function authMode(mode){
   state.authMode=mode;$("loginTab").classList.toggle("active",mode==="login");$("registerTab").classList.toggle("active",mode==="register");
   $("registerName").classList.toggle("hidden",mode!=="register");$("registerEmail").classList.toggle("hidden",mode!=="register");
   $("authSubmit").textContent=mode==="login"?"ورود":"ایجاد حساب کاربری";$("authPassword").autocomplete=mode==="login"?"current-password":"new-password";
 }
+
 function openAuth(){authMode("login");openModal("authModal")}
+
 async function submitAuth(e){
-  e.preventDefault();const f=new FormData(e.target),payload={phone:String(f.get("phone")||"").trim(),password:String(f.get("password")||"")};
+  e.preventDefault();const f=new FormData(e.target),payload={phone:String(f.get("phone")||"").trim(),password:String(f.get("password")||"").trim()};
   if(state.authMode==="register"){payload.name=f.get("name");payload.email=f.get("email")}
   const btn=$("authSubmit");btn.disabled=true;btn.innerHTML='<span class="spinner"></span> لطفاً صبر کن';
   try{
@@ -532,25 +806,54 @@ async function submitAuth(e){
     else{state.token=d.token||"";state.user=d.user||null;if(!state.token)throw new Error("توکن ورود از سرور دریافت نشد.");localStorage.setItem(TOKEN_KEY,state.token);closeModal("authModal");updateAuthNav();toast("خوش آمدی!","success");openDashboard()}
   }catch(err){toast(err.message,"error")}finally{btn.disabled=false;btn.textContent=state.authMode==="login"?"ورود":"ایجاد حساب کاربری"}
 }
-function updateAuthNav(){const logged=!!state.token;$("authNav").classList.toggle("hidden",logged);$("dashNav").classList.toggle("hidden",!logged)}
-async function loadProfile(){const r=await apiPost("get_profile",{});state.user=(r.data&&r.data.user)||r.root.data||state.user;updateAuthNav()}
+
+function updateAuthNav(){
+  const logged = !!state.token;
+  if(logged) { $("authNav").classList.add("hidden"); $("dashNav").classList.remove("hidden"); }
+  else { $("authNav").classList.remove("hidden"); $("dashNav").classList.add("hidden"); }
+}
+
+async function loadProfile(){const r=await apiPost("get_profile",{});state.user=(r.root.data&&r.root.data)||state.user;updateAuthNav()}
+
 async function logout(){
   try{if(state.token)await apiPost("logout",{})}catch(e){}
   state.token="";state.user=null;state.businesses=[];state.myServices=[];localStorage.removeItem(TOKEN_KEY);updateAuthNav();goHome();toast("از حساب کاربری خارج شدی.")
 }
-async function openDashboard(){
-  if(!state.token){openAuth();return}showView("dashboardView");$("dashContent").innerHTML='<div class="loading"><span class="spinner"></span> در حال دریافت اطلاعات پنل...</div>';
+
+async function openDashboard(isPush = true){
+  if(!state.token){openAuth();return}
+  navigate("dashboardView", isPush);
+  $("dashContent").innerHTML='<div class="loading"><span class="spinner"></span> در حال دریافت اطلاعات پنل...</div>';
   try{
     const [p,b,s]=await Promise.all([apiPost("get_profile",{}),apiPost("get_my_businesses",{page:1,limit:50}),apiPost("get_my_services",{page:1,limit:50})]);
-    state.user=p.data||state.user;state.businesses=extractArray(b.data,["businesses"]);state.myServices=extractArray(s.data,["services","items"]);
+    state.user=p.root.data||state.user;state.businesses=extractArray(b.root,["data","businesses"]);state.myServices=extractArray(s.root,["data","services"]);
     renderDashboardOverview();
   }catch(e){$("dashContent").innerHTML=`<div class="empty-box">${esc(e.message)}<p><button class="btn btn-primary" onclick="logout()">ورود مجدد</button></p></div>`}
 }
-function renderDashboardOverview(){
-  $("dashContent").innerHTML=`<div class="stats"><div class="stat"><b>${faNum(state.businesses.length)}</b><span>کسب‌وکار</span></div><div class="stat"><b>${faNum(state.myServices.length)}</b><span>محصول و خدمت</span></div><div class="stat"><b>${esc(state.user?.name||"کاربر")}</b><span>حساب کاربری</span></div></div>
-  <div class="panel"><div class="section-head"><div><h3>شروع سریع</h3><p>برای معرفی کسب‌وکار یا ثبت آگهی اقدام کن.</p></div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" onclick="openBusinessForm()">＋ ثبت کسب‌وکار</button><button class="btn btn-green" onclick="openServiceForm()">＋ ثبت محصول / خدمت</button></div></div>
-  <div class="panel" style="margin-top:15px"><h3>کسب‌وکارهای اخیر</h3>${state.businesses.length?state.businesses.slice(0,4).map(b=>`<div class="list-row"><div><b>${esc(b.business_name)}</b><div class="product-meta">${esc(b.business_id)}</div></div><span class="badge">${esc(b.verification_status||"در انتظار بررسی")}</span></div>`).join(""):'<div class="empty-box">هنوز کسب‌وکاری ثبت نکرده‌ای.</div>'}</div>`;
+
+async function refreshDashboardData(){
+  const [b, s] = await Promise.all([
+    apiPost("get_my_businesses", { page: 1, limit: 50 }),
+    apiPost("get_my_services", { page: 1, limit: 50 })
+  ]);
+  state.businesses = extractArray(b.root, ["data", "businesses"]);
+  state.myServices = extractArray(s.root, ["data", "services"]);
 }
+
+function renderDashboardOverview(){
+  $("dashContent").innerHTML=`<div class="stats">
+    <div class="stat"><b>${faNum(state.businesses.length)}</b><span>کسب‌وکار</span></div>
+    <div class="stat"><b>${faNum(state.myServices.length)}</b><span>آگهی</span></div>
+    <div class="stat"><b>${esc(state.user?.name||"کاربر")}</b><span>حساب کاربری</span></div>
+  </div>
+  <div class="panel"><div class="section-head"><div><h3>شروع سریع</h3><p>برای معرفی کسب‌وکار یا ثبت آگهی اقدام کن.</p></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="openBusinessForm()">＋ ثبت کسب‌وکار</button>
+    <button class="btn btn-green" onclick="openServiceForm()">＋ ثبت آگهی جدید</button>
+  </div></div>
+  <div class="panel" style="margin-top:15px"><h3>کسب‌وکارهای اخیر</h3>${state.businesses.length?state.businesses.slice(0,4).map(b=>`<div class="list-row"><div class="list-info"><b>${esc(b.business_name)}</b><div class="product-meta">${esc(b.business_id)}</div></div><span class="badge">${esc(b.verification_status||"در انتظار بررسی")}</span></div>`).join(""):'<div class="empty-box">هنوز کسب‌وکاری ثبت نکرده‌ای.</div>'}</div>`;
+}
+
 function dashTab(tab,btn){
   document.querySelectorAll(".side-menu button[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));
   if(tab==="overview"){renderDashboardOverview();return}
@@ -558,74 +861,504 @@ function dashTab(tab,btn){
   if(tab==="services"){renderMyServices();return}
   if(tab==="messages"){renderMyMessages();return}
 }
+
 function renderMyBusinesses(){
-  $("dashContent").innerHTML=`<div class="section-head"><div><h3>کسب‌وکارهای من</h3><p>مدیریت اطلاعات کسب‌وکارها</p></div><button class="btn btn-primary" onclick="openBusinessForm()">＋ ثبت کسب‌وکار</button></div><div class="panel">${state.businesses.length?state.businesses.map(b=>`<div class="list-row"><div><b>${esc(b.business_name)}</b><div class="product-meta">${esc(b.address||"نشانی ثبت نشده")} · ${esc(b.mobile||b.phone||"")}</div></div><span class="badge">${esc(b.verification_status||"pending")}</span></div>`).join(""):'<div class="empty-box">هنوز کسب‌وکاری ثبت نکرده‌ای.</div>'}</div>`;
+  $("dashContent").innerHTML=`<div class="section-head"><div><h3>کسب‌وکارهای من</h3><p>مدیریت اطلاعات کسب‌وکارها</p></div><button class="btn btn-primary" onclick="openBusinessForm()">＋ ثبت کسب‌وکار</button></div><div class="panel">${state.businesses.length?state.businesses.map(b=>`<div class="list-row">
+    <div class="list-info"><b>${esc(b.business_name)}</b><div class="product-meta">${esc(b.address||"نشانی ثبت نشده")} · ${esc(b.mobile||b.phone||"")}</div></div>
+    <div class="list-actions">
+      <button class="btn btn-light btn-sm" onclick="openBusinessEdit('${esc(b.business_id)}')">✎ ویرایش</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteBusinessConfirm('${esc(b.business_id)}')">🗑 حذف</button>
+    </div>
+  </div>`).join(""):'<div class="empty-box">هنوز کسب‌وکاری ثبت نکرده‌ای.</div>'}</div>`;
 }
+
 function renderMyServices(){
-  $("dashContent").innerHTML=`<div class="section-head"><div><h3>محصولات و خدمات من</h3><p>موارد ثبت‌شده برای کسب‌وکارها</p></div><button class="btn btn-primary" onclick="openServiceForm()">＋ ثبت مورد جدید</button></div><div class="panel">${state.myServices.length?state.myServices.map(s=>`<div class="list-row"><div><b>${esc(s.item_name)}</b><div class="product-meta">${esc(itemTypeLabel(s.item_type))} · ${esc(priceLabel(s))}</div></div><span class="badge">${esc(s.status||"active")}</span></div>`).join(""):'<div class="empty-box">هنوز محصول یا خدمتی ثبت نکرده‌ای.</div>'}</div>`;
+  $("dashContent").innerHTML=`<div class="section-head"><div><h3>آگهی‌های من</h3><p>موارد ثبت‌شده برای کسب‌وکارها</p></div><button class="btn btn-primary" onclick="openServiceForm()">＋ ثبت آگهی جدید</button></div><div class="panel">${state.myServices.length?state.myServices.map(s=>`<div class="list-row">
+    <div class="list-info"><b>${esc(s.item_name)}</b><div class="product-meta">${esc(itemTypeLabel(s.item_type))} · ${esc(priceLabel(s))}</div></div>
+    <div class="list-actions">
+      <button class="btn btn-light btn-sm" onclick="openServiceEdit('${esc(s.service_id)}')">✎ ویرایش</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteServiceConfirm('${esc(s.service_id)}')">🗑 حذف</button>
+    </div>
+  </div>`).join(""):'<div class="empty-box">هنوز آگهی ثبت نکرده‌ای.</div>'}</div>`;
 }
+
 async function renderMyMessages(){
   $("dashContent").innerHTML='<div class="loading"><span class="spinner"></span> دریافت پیام‌ها...</div>';
-  try{const r=await apiPost("get_received_messages",{page:1,limit:50});state.messages=extractArray(r.data,["messages","items"]);$("dashContent").innerHTML=`<div class="section-head"><div><h3>پیام‌های دریافتی</h3><p>${faNum(state.messages.length)} پیام</p></div></div><div class="panel">${state.messages.length?state.messages.map(m=>`<div class="list-row"><div><b>${esc(m.message_text||"پیام")}</b><div class="product-meta">${esc(m.created_at||"")}</div></div><span class="badge">${m.is_read?"خوانده‌شده":"جدید"}</span></div>`).join(""):'<div class="empty-box">پیامی دریافت نشده است.</div>'}</div>`}
+  try{const r=await apiPost("get_received_messages",{page:1,limit:50});state.messages=extractArray(r.root,["data","messages"]);$("dashContent").innerHTML=`<div class="section-head"><div><h3>پیام‌های دریافتی</h3><p>${faNum(state.messages.length)} پیام</p></div></div><div class="panel">${state.messages.length?state.messages.map(m=>`<div class="list-row"><div class="list-info"><b>${esc(m.message_text||"پیام")}</b><div class="product-meta">${esc(m.created_at||"")}</div></div><span class="badge">${m.is_read?"خوانده‌شده":"جدید"}</span></div>`).join(""):'<div class="empty-box">پیامی دریافت نشده است.</div>'}</div>`}
   catch(e){$("dashContent").innerHTML=`<div class="empty-box">${esc(e.message)}</div>`}
 }
+
 function openBusinessForm(){
-  if(!state.categories.length){toast("فهرست دسته‌بندی‌ها هنوز دریافت نشده است.","error");return}
-  $("businessForm").reset();$("bizCategory").innerHTML=state.categories.map(c=>`<option value="${esc(c.category_id)}">${esc(c.category_name)}</option>`).join("");fillHierarchy("biz");fillLocationSelects();openModal("businessModal")
+  $("businessForm").reset();
+  fillLocationSelects();
+  openModal("businessModal");
 }
+
+async function openBusinessEdit(bizId){
+  try{
+    toast("در حال بارگذاری...");
+    const r = await apiPost("get_my_business_details", { business_id: bizId });
+    const root = r.root || {};
+    const biz = root.business || {};
+    const media = extractArray(root, ["media"]);
+
+    state.editingBizId = bizId;
+    state.editBizMedia = media;
+
+    $("editBizId").value = bizId;
+    $("editBizName").value = biz.business_name || "";
+    $("editBizMobile").value = biz.mobile || "";
+    $("editBizPhone").value = biz.phone || "";
+    $("editBizAddress").value = biz.address || "";
+    $("editBizWebsite").value = biz.website || "";
+    $("editBizInstagram").value = biz.instagram || "";
+    $("editBizHours").value = biz.working_hours || "";
+    $("editBizDesc").value = biz.business_description || "";
+
+    fillLocationSelects();
+    $("editBizProvince").value = biz.province_id || "";
+    fillCities("editBiz");
+    $("editBizCity").value = biz.city_id || "";
+
+    renderEditBizMedia();
+    openModal("businessEditModal");
+  }catch(e){
+    toast(e.message, "error");
+  }
+}
+
+async function submitBusinessEdit(e){
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const payload = Object.fromEntries(f.entries());
+  payload.business_id = state.editingBizId;
+
+  const btn = $("submitBizEditBtn");
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> ذخیره...';
+
+  try{
+    await apiPost("update_business", payload);
+    toast("تغییرات ذخیره شد.", "success");
+    closeModal("businessEditModal");
+    await refreshDashboardData();
+    const tabBtn = document.querySelector('[data-tab="businesses"]');
+    if (tabBtn) dashTab("businesses", tabBtn);
+  }catch(err){
+    toast(err.message, "error");
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+}
+
+async function deleteBusinessConfirm(bizId){
+  if (!confirm("این کسب‌وکار و همه آگهی‌های آن حذف شود؟ این عمل قابل بازگشت نیست.")) return;
+  try{
+    await apiPost("delete_business", { business_id: bizId });
+    toast("کسب‌وکار حذف شد.", "success");
+    await refreshDashboardData();
+    const tabBtn = document.querySelector('[data-tab="businesses"]');
+    if (tabBtn) dashTab("businesses", tabBtn);
+  }catch(e){
+    toast(e.message, "error");
+  }
+}
+
+function renderEditBizMedia(){
+  const logo = state.editBizMedia.filter(m => m.media_type === "logo");
+  const cover = state.editBizMedia.filter(m => m.media_type === "cover");
+  const gallery = state.editBizMedia.filter(m => m.media_type === "gallery");
+
+  const tile = m => `<div class="media-tile">
+    <img src="${esc(m.media_url)}" alt="">
+    <div class="media-actions">
+      <button class="btn-del" onclick="deleteMediaConfirm('${esc(m.media_id)}','biz')">حذف</button>
+    </div>
+  </div>`;
+
+  $("bizLogoArea").innerHTML = logo.length ? logo.map(tile).join("") : '<div class="media-empty">بدون لوگو</div>';
+  $("bizCoverArea").innerHTML = cover.length ? cover.map(tile).join("") : '<div class="media-empty">بدون کاور</div>';
+  $("bizGalleryArea").innerHTML = gallery.length ? gallery.map(tile).join("") : '<div class="media-empty">بدون تصویر</div>';
+}
+
+async function handleBizMediaUpload(input, mediaType){
+  if (!input.files || !input.files.length) return;
+  const bizId = state.editingBizId;
+  if (!bizId) return;
+
+  try{
+    if (mediaType === "logo" || mediaType === "cover") {
+      const existing = state.editBizMedia.filter(m => m.media_type === mediaType);
+      for (const m of existing) {
+        await apiPost("delete_media", { media_id: m.media_id });
+      }
+    }
+
+    const files = Array.from(input.files);
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      toast(`آپلود ${i+1}/${files.length}...`);
+      const base64 = await fileToBase64(file);
+      await apiPost("upload_business_media", {
+        business_id: bizId,
+        media_type: mediaType,
+        mime_type: file.type,
+        file_data: base64,
+        file_name: file.name,
+        is_primary: mediaType === "logo" || mediaType === "cover"
+      });
+    }
+    input.value = "";
+    await refreshEditBizMedia(bizId);
+    toast("تصاویر به‌روزرسانی شد.", "success");
+  }catch(e){
+    toast(e.message, "error");
+    input.value = "";
+  }
+}
+
+async function refreshEditBizMedia(bizId){
+  const r = await apiPost("get_business_media", { business_id: bizId });
+  state.editBizMedia = extractArray(r.root, ["media"]);
+  renderEditBizMedia();
+}
+
+function togglePriceRequired(prefix){
+  const typeEl = $(prefix + "PriceType");
+  const priceEl = $(prefix + "Price");
+  if (!typeEl || !priceEl) return;
+  const t = typeEl.value;
+  const need = t === "fixed" || t === "starting_from";
+  priceEl.required = need;
+}
+
 function fillHierarchy(prefix){
-  const isService=prefix==="service";
-  const catEl=$(isService?"serviceCategory":"bizCategory");
-  const subEl=$(isService?"serviceSubcategory":"bizSubcategory");
-  const branchEl=$(isService?"serviceSubbranch":"bizSubbranch");
-  const catId=catEl.value, selected=catEl.selectedOptions[0];
-  const lockedSub=isService&&selected?String(selected.dataset.sub||""):"";
-  const lockedBranch=isService&&selected?String(selected.dataset.branch||""):"";
-  const prevSub=subEl.value;
-  let subs=state.subcategories.filter(s=>String(s.category_id)===String(catId)).sort(sortOrder);
-  if(lockedSub)subs=subs.filter(s=>String(s.subcategory_id)===lockedSub);
-  subEl.innerHTML='<option value="">انتخاب نشده</option>'+subs.map(s=>`<option value="${esc(s.subcategory_id)}">${esc(s.subcategory_name)}</option>`).join("");
-  if(lockedSub)subEl.value=lockedSub;
-  else if(subs.some(s=>String(s.subcategory_id)===prevSub))subEl.value=prevSub;
-  const subId=subEl.value,prevBranch=branchEl.value;
-  let branches=state.subbranches.filter(b=>String(b.subcategory_id)===String(subId)).sort(sortOrder);
-  if(lockedBranch)branches=branches.filter(b=>String(b.subbranch_id)===lockedBranch);
-  branchEl.innerHTML='<option value="">انتخاب نشده</option>'+branches.map(b=>`<option value="${esc(b.subbranch_id)}">${esc(b.subbranch_name)}</option>`).join("");
-  if(lockedBranch)branchEl.value=lockedBranch;
-  else if(branches.some(b=>String(b.subbranch_id)===prevBranch))branchEl.value=prevBranch;
+  const catEl = $(prefix + "Category");
+  if (!catEl) return;
+  const subEl = $(prefix + "Subcategory");
+  const branchEl = $(prefix + "Subbranch");
+  if (!subEl || !branchEl) return;
+
+  const catId = catEl.value;
+  const selected = catEl.selectedOptions[0];
+  const isLocked = prefix === "service";
+  const lockedSub = isLocked && selected ? String(selected.dataset.sub || "") : "";
+  const lockedBranch = isLocked && selected ? String(selected.dataset.branch || "") : "";
+  const prevSub = subEl.value;
+
+  let subs = state.subcategories.filter(s => String(s.category_id) === String(catId)).sort(sortOrder);
+  if (lockedSub) subs = subs.filter(s => String(s.subcategory_id) === lockedSub);
+  subEl.innerHTML = '<option value="">انتخاب نشده</option>' + subs.map(s => `<option value="${esc(s.subcategory_id)}">${esc(s.subcategory_name)}</option>`).join("");
+  if (lockedSub) subEl.value = lockedSub;
+  else if (subs.some(s => String(s.subcategory_id) === prevSub)) subEl.value = prevSub;
+
+  const subId = subEl.value;
+  const prevBranch = branchEl.value;
+  let branches = state.subbranches.filter(b => String(b.subcategory_id) === String(subId)).sort(sortOrder);
+  if (lockedBranch) branches = branches.filter(b => String(b.subbranch_id) === lockedBranch);
+  branchEl.innerHTML = '<option value="">انتخاب نشده</option>' + branches.map(b => `<option value="${esc(b.subbranch_id)}">${esc(b.subbranch_name)}</option>`).join("");
+  if (lockedBranch) branchEl.value = lockedBranch;
+  else if (branches.some(b => String(b.subbranch_id) === prevBranch)) branchEl.value = prevBranch;
 }
+
 function openServiceForm(){
   if(!state.businesses.length){toast("ابتدا باید یک کسب‌وکار ثبت کنی.","error");openBusinessForm();return}
-  $("serviceForm").reset();$("serviceBusiness").innerHTML=state.businesses.map(b=>`<option value="${esc(b.business_id)}">${esc(b.business_name)}</option>`).join("");selectServiceBusiness();openModal("serviceModal")
+  $("serviceForm").reset();
+  $("serviceBusiness").innerHTML=state.businesses.map(b=>`<option value="${esc(b.business_id)}">${esc(b.business_name)}</option>`).join("");
+  selectServiceBusiness();
+  togglePriceRequired("service");
+  openModal("serviceModal");
 }
+
 function selectServiceBusiness(){
-  const biz=state.businesses.find(b=>String(b.business_id)===$("serviceBusiness").value);state.activeBusiness=biz;
-  let allowed=Array.isArray(biz?.categories)?biz.categories:[];
-  if(!allowed.length&&biz?.category_id)allowed=[{category_id:biz.category_id,subcategory_id:biz.subcategory_id||"",subbranch_id:biz.subbranch_id||""}];
-  const unique=[];allowed.forEach(x=>{if(!unique.some(y=>y.category_id===x.category_id&&y.subcategory_id===x.subcategory_id&&y.subbranch_id===x.subbranch_id))unique.push(x)});
-  $("serviceCategory").innerHTML=unique.map(x=>{
-    const c=state.categories.find(z=>String(z.category_id)===String(x.category_id));
-    const sub=state.subcategories.find(z=>String(z.subcategory_id)===String(x.subcategory_id));
-    const branch=state.subbranches.find(z=>String(z.subbranch_id)===String(x.subbranch_id));
-    const label=[c?.category_name||x.category_id,sub?.subcategory_name,branch?.subbranch_name].filter(Boolean).join(" / ");
-    return `<option value="${esc(x.category_id)}" data-sub="${esc(x.subcategory_id||"")}" data-branch="${esc(x.subbranch_id||"")}">${esc(label)}</option>`;
+  const biz = state.businesses.find(b => String(b.business_id) === $("serviceBusiness").value);
+  state.activeBusiness = biz;
+  let allowed = Array.isArray(biz?.categories) ? biz.categories : [];
+  if (!allowed.length && biz?.category_id) allowed = [{ category_id: biz.category_id, subcategory_id: biz.subcategory_id || "", subbranch_id: biz.subbranch_id || "" }];
+  if (!allowed.length) allowed = state.categories.map(c => ({ category_id: c.category_id, subcategory_id: "", subbranch_id: "" }));
+
+  const unique = [];
+  allowed.forEach(x => { if (!unique.some(y => y.category_id === x.category_id && y.subcategory_id === x.subcategory_id && y.subbranch_id === x.subbranch_id)) unique.push(x); });
+
+  $("serviceCategory").innerHTML = unique.map(x => {
+    const c = state.categories.find(z => String(z.category_id) === String(x.category_id));
+    const sub = state.subcategories.find(z => String(z.subcategory_id) === String(x.subcategory_id));
+    const branch = state.subbranches.find(z => String(z.subbranch_id) === String(x.subbranch_id));
+    const label = [c?.category_name || x.category_id, sub?.subcategory_name, branch?.subbranch_name].filter(Boolean).join(" / ");
+    return `<option value="${esc(x.category_id)}" data-sub="${esc(x.subcategory_id || "")}" data-branch="${esc(x.subbranch_id || "")}">${esc(label)}</option>`;
   }).join("");
+
   fillHierarchy("service");
-  const opt=$("serviceCategory").selectedOptions[0];if(opt&&opt.dataset.sub){$("serviceSubcategory").value=opt.dataset.sub;fillHierarchy("service");if(opt.dataset.branch)$("serviceSubbranch").value=opt.dataset.branch}
+  const opt = $("serviceCategory").selectedOptions[0];
+  if (opt && opt.dataset.sub) {
+    $("serviceSubcategory").value = opt.dataset.sub;
+    fillHierarchy("service");
+    if (opt.dataset.branch) $("serviceSubbranch").value = opt.dataset.branch;
+  }
 }
+
 async function submitBusiness(e){
-  e.preventDefault();const f=new FormData(e.target),payload=Object.fromEntries(f.entries());
-  ["subcategory_id","subbranch_id","province_id","city_id","phone","mobile","address","business_description","website","instagram"].forEach(k=>{if(!payload[k])delete payload[k]});
-  try{const r=await apiPost("create_business",payload);toast(r.root.message||"کسب‌وکار ثبت شد.","success");closeModal("businessModal");await openDashboard();dashTab("businesses",document.querySelector('[data-tab="businesses"]'))}
-  catch(err){toast(err.message,"error")}
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const payload = Object.fromEntries(f.entries());
+  ["province_id", "city_id", "phone", "mobile", "address", "business_description"].forEach(k => { if (!payload[k]) delete payload[k]; });
+
+  const btn = $("submitBizBtn");
+  const originalText = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> در حال ثبت...';
+
+  try {
+    const r = await apiPost("create_business", payload);
+    const newBizId = r.root.business_id || (r.root.data && r.root.data.business_id);
+
+    if (newBizId) {
+      const imageInput = $("bizImagesInput");
+      if (imageInput && imageInput.files.length > 0) {
+        btn.innerHTML = '<span class="spinner"></span> در حال آپلود عکس...';
+        for (let i = 0; i < imageInput.files.length; i++) {
+          const file = imageInput.files[i];
+          const base64 = await fileToBase64(file);
+          await apiPost("upload_business_media", {
+            business_id: newBizId,
+            media_type: i === 0 ? "logo" : "gallery",
+            mime_type: file.type,
+            file_data: base64,
+            file_name: file.name,
+            is_primary: i === 0
+          });
+        }
+      }
+    }
+
+    toast("کسب‌وکار ثبت شد.", "success");
+    closeModal("businessModal");
+    await refreshDashboardData();
+    const tabBtn = document.querySelector('[data-tab="businesses"]');
+    if (tabBtn) dashTab("businesses", tabBtn);
+  } catch(err) {
+    toast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalText;
+  }
 }
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = error => reject(error);
+  });
+}
+
 async function submitService(e){
-  e.preventDefault();const f=new FormData(e.target),payload=Object.fromEntries(f.entries());
-  ["subcategory_id","subbranch_id","brand","description","price"].forEach(k=>{if(!payload[k])delete payload[k]});
-  if(payload.price_type==="contact"||payload.price_type==="negotiable"||payload.price_type==="free")delete payload.price;
-  try{const r=await apiPost("create_service",payload);toast(r.root.message||"مورد ثبت شد.","success");closeModal("serviceModal");await openDashboard();dashTab("services",document.querySelector('[data-tab="services"]'))}
-  catch(err){toast(err.message,"error")}
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const payload = Object.fromEntries(f.entries());
+  ["subcategory_id", "subbranch_id", "price", "description"].forEach(k => { if (!payload[k]) delete payload[k]; });
+
+  const btn = $("submitAdBtn");
+  const originalText = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> در حال ثبت آگهی...';
+
+  try {
+    const r = await apiPost("create_service", payload);
+    const newServiceId = r.root.service_id || (r.root.data && r.root.data.service_id);
+    if (!newServiceId) throw new Error("شناسه آگهی از سرور دریافت نشد.");
+
+    const imageInput = $("adImagesInput");
+    if (imageInput && imageInput.files.length > 0) {
+      btn.innerHTML = '<span class="spinner"></span> در حال آپلود عکس‌ها...';
+      for (let i = 0; i < imageInput.files.length; i++) {
+        const file = imageInput.files[i];
+        const base64 = await fileToBase64(file);
+        await apiPost("upload_service_media", {
+          service_id: newServiceId,
+          mime_type: file.type,
+          file_data: base64,
+          file_name: file.name,
+          is_primary: i === 0
+        });
+      }
+    }
+
+    toast("آگهی و عکس‌ها با موفقیت ثبت شدند.", "success");
+    closeModal("serviceModal");
+    await refreshDashboardData();
+    const tabBtn = document.querySelector('[data-tab="services"]');
+    if (tabBtn) dashTab("services", tabBtn);
+
+  } catch (err) {
+    toast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalText;
+  }
 }
+
+async function openServiceEdit(serviceId){
+  try{
+    toast("در حال بارگذاری...");
+    const r = await apiPost("get_my_service_details", { service_id: serviceId });
+    const root = r.root || {};
+    const svc = root.service || {};
+    const biz = root.business || {};
+    const media = extractArray(root, ["media"]);
+
+    state.editingSvcId = serviceId;
+    state.editSvcMedia = media;
+
+    $("editSvcId").value = serviceId;
+    $("editSvcBusiness").value = biz.business_name || "";
+    $("editSvcName").value = svc.item_name || "";
+    $("editSvcDesc").value = svc.description || "";
+    $("editSvcPrice").value = svc.price || "";
+    $("editSvcPriceType").value = svc.price_type || "fixed";
+    $("editSvcType").value = svc.item_type || "service";
+
+    $("editSvcCategory").innerHTML = '<option value="">انتخاب کنید</option>' + state.categories.map(c => `<option value="${esc(c.category_id)}">${esc(c.category_name)}</option>`).join("");
+    $("editSvcCategory").value = svc.category_id || "";
+    fillHierarchy("editSvc");
+    if (svc.subcategory_id) {
+      $("editSvcSubcategory").value = svc.subcategory_id;
+      fillHierarchy("editSvc");
+    }
+    if (svc.subbranch_id) {
+      $("editSvcSubbranch").value = svc.subbranch_id;
+    }
+
+    togglePriceRequired("editSvc");
+    renderEditSvcMedia();
+    openModal("serviceEditModal");
+  }catch(e){
+    toast(e.message, "error");
+  }
+}
+
+async function submitServiceEdit(e){
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const payload = Object.fromEntries(f.entries());
+  payload.service_id = state.editingSvcId;
+  ["subcategory_id", "subbranch_id", "price", "description"].forEach(k => { if (!payload[k]) delete payload[k]; });
+
+  const btn = $("submitSvcEditBtn");
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> ذخیره...';
+
+  try{
+    await apiPost("update_service", payload);
+    toast("تغییرات ذخیره شد.", "success");
+    closeModal("serviceEditModal");
+    await refreshDashboardData();
+    const tabBtn = document.querySelector('[data-tab="services"]');
+    if (tabBtn) dashTab("services", tabBtn);
+  }catch(err){
+    toast(err.message, "error");
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+}
+
+async function deleteServiceConfirm(serviceId){
+  if (!confirm("این آگهی حذف شود؟")) return;
+  try{
+    await apiPost("delete_service", { service_id: serviceId });
+    toast("آگهی حذف شد.", "success");
+    await refreshDashboardData();
+    const tabBtn = document.querySelector('[data-tab="services"]');
+    if (tabBtn) dashTab("services", tabBtn);
+  }catch(e){
+    toast(e.message, "error");
+  }
+}
+
+function renderEditSvcMedia(){
+  const area = $("svcMediaArea");
+  if (!area) return;
+  if (!state.editSvcMedia.length) {
+    area.innerHTML = '<div class="media-empty">هنوز تصویری برای این آگهی ثبت نشده است.</div>';
+    return;
+  }
+  area.innerHTML = state.editSvcMedia.map(m => {
+    const isPrimary = m.is_primary === "TRUE" || m.is_primary === true;
+    return `<div class="media-tile">
+      <img src="${esc(m.media_url)}" alt="">
+      <div class="media-actions">
+        ${isPrimary ? '<span class="badge">اصلی</span>' : `<button class="btn-prim" onclick="setPrimaryMediaConfirm('${esc(m.media_id)}')">اصلی</button>`}
+        <button class="btn-del" onclick="deleteMediaConfirm('${esc(m.media_id)}','svc')">حذف</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function handleSvcMediaUpload(input){
+  if (!input.files || !input.files.length) return;
+  const svcId = state.editingSvcId;
+  if (!svcId) return;
+
+  try{
+    const hasPrimary = state.editSvcMedia.some(m => m.is_primary === "TRUE" || m.is_primary === true);
+    const files = Array.from(input.files);
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      toast(`آپلود ${i+1}/${files.length}...`);
+      const base64 = await fileToBase64(file);
+      await apiPost("upload_service_media", {
+        service_id: svcId,
+        mime_type: file.type,
+        file_data: base64,
+        file_name: file.name,
+        is_primary: !hasPrimary && i === 0
+      });
+    }
+    input.value = "";
+    await refreshEditSvcMedia(svcId);
+    toast("تصاویر به‌روزرسانی شد.", "success");
+  }catch(e){
+    toast(e.message, "error");
+    input.value = "";
+  }
+}
+
+async function refreshEditSvcMedia(svcId){
+  const r = await apiPost("get_service_media", { service_id: svcId });
+  state.editSvcMedia = extractArray(r.root, ["media"]);
+  renderEditSvcMedia();
+}
+
+async function deleteMediaConfirm(mediaId, context){
+  if (!confirm("این تصویر حذف شود؟")) return;
+  try{
+    await apiPost("delete_media", { media_id: mediaId });
+    toast("تصویر حذف شد.", "success");
+    if (context === "biz") {
+      await refreshEditBizMedia(state.editingBizId);
+    } else {
+      await refreshEditSvcMedia(state.editingSvcId);
+    }
+  }catch(e){
+    toast(e.message, "error");
+  }
+}
+
+async function setPrimaryMediaConfirm(mediaId){
+  try{
+    await apiPost("set_primary_media", { media_id: mediaId });
+    toast("تصویر اصلی تغییر کرد.", "success");
+    await refreshEditSvcMedia(state.editingSvcId);
+  }catch(e){
+    toast(e.message, "error");
+  }
+}
+
 window.addEventListener("DOMContentLoaded",init);
 </script>
 </body>
